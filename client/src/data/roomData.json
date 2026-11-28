@@ -241,7 +241,7 @@
           "type": "document",
           "x": 16,
           "y": 5,
-          "fact": "HIPAA \u2014 the Health Insurance Portability and Accountability Act of 1996 \u2014 isn't just about privacy. It has five titles, but Title II is the one that matters to you: it sets national standards for protecting patient health information (PHI). Two key rules: the Privacy Rule (who can see PHI) and the Security Rule (how to protect electronic PHI). Every person in this hospital \u2014 from the CEO to the janitor \u2014 has a role in keeping patient data safe."
+          "fact": "HIPAA \u2014 the Health Insurance Portability and Accountability Act of 1996 \u2014 sets the rules for patient health information (PHI). Two big ones: the Privacy Rule (who can see PHI) and the Security Rule (how to protect electronic PHI). Every person in this hospital, from the CEO to the janitor, has a role in keeping it safe. Here's the part the training video skips: HIPAA only covers health plans, providers, clearinghouses, and their vendors. The period tracker on your phone, your smartwatch, the DNA kit in your closet? Mostly not HIPAA's problem. Someone has penciled in the margin: \"so my smartwatch can know more about me than my doctor is allowed to say?\""
         }
       ],
       "completionRequirements": {
@@ -463,7 +463,7 @@
           "type": "poster",
           "x": 10,
           "y": 1,
-          "fact": "Most HIPAA breaches aren't hackers \u2014 they're conversations. Discussing patients in elevators, cafeterias, or hallways where others can overhear is a violation of the Minimum Necessary standard. Rule of thumb: if you can be overheard by someone without a need to know, find a private space. Somebody has written underneath, in different pen: \"the closet works too.\""
+          "fact": "In 2024, hacking caused 81% of the big breaches reported to HHS and exposed 99% of the 243 million people affected. But among the thousands of small breaches (under 500 people), 94% were plain old unauthorized access or disclosure: a wrong fax, a peek, a conversation. Discussing patients in elevators, cafeterias, or hallways where others can overhear breaks HIPAA's reasonable-safeguards rule. Rule of thumb: if someone without a need to know can hear you, find a private space. Somebody has written underneath, in different pen: \"the closet works too.\""
         }
       ],
       "completionRequirements": {
@@ -685,7 +685,7 @@
           "type": "poster",
           "x": 8,
           "y": 1,
-          "fact": "HIPAA allows sharing health data freely if it's properly de-identified. The Safe Harbor method requires removing all 18 identifiers. The Expert Determination method uses a statistician to certify re-identification risk is 'very small.' De-identified data isn't PHI \u2014 and isn't subject to HIPAA rules. Somebody has stapled a sample folder to the corner as proof of concept \u2014 name blacked out, sticky note on top: \"SAFE HARBOR \u2713 \u2014 18/18.\""
+          "fact": "HIPAA allows sharing health data freely once it's properly de-identified. The Safe Harbor method strips all 18 identifiers. The Expert Determination method has a statistician certify that re-identification risk is 'very small.' De-identified data isn't PHI, so HIPAA stops caring \u2014 which is why it can be sold to data brokers without anyone asking the patients. 'Very small' is doing a lot of work in that sentence. Somebody has stapled a sample folder to the corner as proof of concept \u2014 name blacked out, sticky note on top: \"SAFE HARBOR \u2713 \u2014 18/18.\""
         }
       ],
       "completionRequirements": {
@@ -799,7 +799,7 @@
           "type": "poster",
           "x": 10,
           "y": 1,
-          "fact": "When a breach of unsecured PHI affects 500+ individuals, the covered entity must notify HHS, affected individuals, AND prominent media outlets \u2014 all within 60 days of discovery. For breaches under 500, notification to HHS can wait until the annual log, but individuals must still be notified within 60 days. Taped below it, a laminated countdown reads \"60 DAYS\" \u2014 the 60 crossed out, \"59, WE'RE ALREADY BEHIND\" written under it in marker."
+          "fact": "When a breach of unsecured PHI affects 500 or more people, the hospital must notify the people affected, HHS, and (if more than 500 live in one state) prominent local media, without unreasonable delay and no later than 60 days after discovery. Under 500, individuals still hear within 60 days, but HHS only gets it in a yearly log, and only the 500+ breaches land on HHS's public list. Sixty days is the outer limit, not the target, though the calendar on the wall suggests otherwise. Taped below it, a laminated countdown reads \"60 DAYS\" \u2014 the 60 crossed out, \"59, WE'RE ALREADY BEHIND\" written under it in marker."
         }
       ],
       "completionRequirements": {
@@ -1222,7 +1222,7 @@
           "type": "computer",
           "x": 2,
           "y": 4,
-          "fact": "Under HIPAA, patients aren't just bodies in beds\u2014they have actual power. The Big 5 Patient Rights: (1) Right to Access Their Records within 30 days, (2) Right to Request Amendments to incorrect info, (3) Right to an Accounting of Disclosures for the last 6 years, (4) Right to Request Restrictions on who sees their info, (5) Right to Confidential Communications. Bottom line: Patients own their health data. We're just the janitors managing it."
+          "fact": "Under HIPAA, patients aren't just bodies in beds \u2014 they have actual power. The Big 5 Patient Rights: (1) Access to their records within 30 days, (2) Request amendments to wrong info, (3) An accounting of disclosures for the last 6 years, (4) Request restrictions on who sees their info, (5) Confidential communications. Fun twist: legally, the hospital owns the chart. The patient just has rights to it. And since 2019 HHS has brought dozens of enforcement actions against providers who sat on access requests, so the 30 days isn't always honored. Bottom line: it's the patient's story. We just keep the files."
         }
       ],
       "spawnPoint": {
@@ -1257,7 +1257,7 @@
       "musicTrack": "music_demo_er",
       "patientStory": {
         "title": "Marcus's Story",
-        "text": "Because you held the line when that officer demanded records without a warrant, Marcus's mental health crisis stayed between him and his care team. He got help. He's still here.",
+        "text": "Because you held the line when that officer demanded records with no court order and no consent, Marcus's mental health crisis stayed between him and his care team. He got help. He's still here.",
         "icon": "shield"
       },
       "config": {
@@ -2132,7 +2132,7 @@
           "type": "poster",
           "x": 10,
           "y": 4,
-          "fact": "Think HIPAA violations are just a slap on the wrist? Think again. Civil Penalties (per violation): Tier 1 'Didn't Know' \u2014 $100-$50K. Tier 2 'Reasonable Cause' \u2014 $1K-$50K. Tier 3 'Willful Neglect, Corrected' \u2014 $10K-$50K. Tier 4 'Willful Neglect, Not Corrected' \u2014 $50K+, up to $2.13M per year per violation category. Criminal Penalties: Up to $50K and 1 year for knowing violations. Up to $100K and 5 years for violations under false pretenses. Up to $250K and 10 years for violations with intent to sell or use PHI. And yes, individuals can be personally prosecuted \u2014 your employer's insurance won't save you."
+          "fact": "Think HIPAA violations are just a slap on the wrist? Here's the 2025 price list (per violation, adjusted for inflation): Didn't Know \u2014 $145 to $73,011. Reasonable Cause \u2014 $1,461 to $73,011. Willful Neglect, Corrected \u2014 $14,602 to $73,011. Willful Neglect, Not Corrected \u2014 $73,011 to $2,190,294. Yearly cap per violation type: $2,190,294. Criminal penalties: up to $50K and 1 year for knowingly misusing PHI, $100K and 5 years under false pretenses, $250K and 10 years for selling it. Individuals can be prosecuted personally. Now the uncomfortable math: the 2024 Change Healthcare ransomware breach exposed about 192.7 million people. The yearly cap doesn't grow with the number of people hurt."
         }
       ],
       "spawnPoint": {
@@ -2521,7 +2521,7 @@
       "unlockRequirement": "reception",
       "patientStory": {
         "title": "James's Story",
-        "text": "Because you changed the subject when your coworkers started gossiping, James's coworker\u2014sitting two tables away\u2014never learned about his cancer diagnosis. He told people when he was ready. His news. His way.",
+        "text": "Because you spoke up when your coworkers started gossiping, James's coworker\u2014sitting two tables away\u2014never learned about his cancer diagnosis. He told people when he was ready. His news. His way.",
         "icon": "users"
       },
       "config": {
@@ -2799,7 +2799,7 @@
           "type": "poster",
           "x": 17,
           "y": 4,
-          "fact": "Not everyone who asks for PHI gets it. Sometimes your job is to be the bouncer at Club Medical Records. Automatic NO Situations: Family Members Without Authorization, Employers asking for diagnosis (they get work notes only), Marketing Without Authorization, Anyone Via Unsecured Communication (no texting lab results!). The Script: 'I'm unable to confirm or deny any patient information without proper authorization.' Saying no to inappropriate requests is literally your job."
+          "fact": "Not everyone who asks for PHI gets it. Sometimes your job is to be the bouncer at Club Medical Records. Automatic NO Situations: Family Members Without Authorization, Employers Asking for a Diagnosis (they get work notes only), Marketing Without Authorization, Unsecured Messages the Patient Didn't Okay (no texting lab results unless they've accepted the risk). The Script: 'I'm unable to confirm or deny any patient information without proper authorization.' Saying no to inappropriate requests is literally your job."
         }
       ],
       "spawnPoint": {

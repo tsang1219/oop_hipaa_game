@@ -348,8 +348,8 @@ const INCIDENTS: TriageIncident[] = [
   {
     id: 'vendor-breach',
     headline: 'BUSINESS ASSOCIATE BREACH — 3,400 RECORDS EXFILTRATED',
-    detail: 'The billing vendor (a business associate) reports that attackers exfiltrated 3,400 patient records ' +
-      'three weeks ago. The vendor "sat on it" while investigating. Now they\'re telling us.',
+    detail: 'The billing vendor (a business associate that works under our direction, which legally makes it our agent) reports ' +
+      'that attackers exfiltrated 3,400 patient records three weeks ago. The vendor "sat on it" while investigating. Now they\'re telling us.',
     facts: [
       { icon: '🏢', text: 'VENDOR (BA) BREACH' },
       { icon: '👥', text: '3,400 EXFILTRATED' },
@@ -357,7 +357,7 @@ const INCIDENTS: TriageIncident[] = [
     ],
     rule: {
       tag: 'BA CLOCK RULE',
-      short: 'A vendor breach is your breach — and the 60-day clock started at THEIR discovery.',
+      short: 'A vendor breach is your breach — and when the vendor is your agent, the 60-day clock started at THEIR discovery.',
     },
     reportable: true,
     classificationExplanation: 'The BA must notify the covered entity without unreasonable delay and no later than 60 days from the BA\'s discovery (§164.410). ' +
@@ -377,15 +377,16 @@ const INCIDENTS: TriageIncident[] = [
           id: 'ba-notifies-patients',
           label: 'The vendor notifies patients directly',
           correct: false,
-          explanation: 'Business associates do not notify patients directly under the Breach Notification Rule. ' +
-            'The BA notifies the covered entity; the CE then notifies affected individuals. (45 CFR §164.410, §164.404)',
+          explanation: 'Not by default. The BA\'s legal duty is to tell the covered entity; the CE owes the patients. ' +
+            'A contract can hand the vendor the letter-writing (Change Healthcare mailed notices for many of its clients in 2024), ' +
+            'but if it goes wrong, it\'s still the CE\'s breach. (45 CFR §164.410, §164.404)',
         },
         {
           id: 'wait-for-ba',
           label: 'Wait for the vendor to handle it',
           correct: false,
-          explanation: 'The covered entity cannot delegate its breach notification obligations to the business associate. ' +
-            'The CE is responsible for notifying patients and OCR once the BA reports the breach. (45 CFR §164.404, §164.410)',
+          explanation: 'The covered entity can hand off the paperwork by contract, but not the responsibility. ' +
+            'The CE answers for notifying patients and OCR once the BA reports the breach. (45 CFR §164.404, §164.410)',
         },
       ],
       timelinePrompt: 'The BA disclosed three weeks after discovery. What now?',
@@ -396,14 +397,16 @@ const INCIDENTS: TriageIncident[] = [
           correct: true,
           explanation: 'Correct. The BA had 60 days from its discovery to notify the CE (§164.410). ' +
             'The CE\'s 60-day notification clock runs from the date the BA discovered the breach — not from when the CE heard about it. ' +
-            'Three weeks of BA delay counts against the clock. (45 CFR §164.404, §164.410)',
+            'Three weeks of BA delay counts against the clock. The catch: that\'s only because this vendor acts as our agent. ' +
+            'If it were an independent contractor, our clock would start the day it told us. Same three-week delay, same patients waiting, ' +
+            'a different legal answer. (45 CFR §164.404(a)(2), §164.410)',
         },
         {
           id: 'sixty-days-from-ce-notification',
           label: 'CE has 60 days from when the BA told them',
           correct: false,
-          explanation: 'The CE\'s timeline runs from the BA\'s discovery date — not from when the BA reported it to the CE. ' +
-            'BA delay doesn\'t reset the clock; it eats into the CE\'s available time. (45 CFR §164.404, §164.410)',
+          explanation: 'That\'s the rule for an independent-contractor vendor, but this one works under our direction, so it\'s our agent ' +
+            'and its discovery counts as ours. BA delay doesn\'t reset the clock; it eats into our time. (45 CFR §164.404(a)(2), §164.410)',
         },
         {
           id: 'ba-missed-deadline',

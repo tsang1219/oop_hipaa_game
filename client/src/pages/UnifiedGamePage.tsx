@@ -12,6 +12,8 @@ import { PhaserGame } from '../phaser/PhaserGame';
 import { eventBridge, BRIDGE_EVENTS } from '../phaser/EventBridge';
 import { useGameState, isDepartmentAccessible } from '../hooks/useGameState';
 import GameContainer from '@/components/GameContainer';
+import { GameStage } from '@/components/GameStage';
+import { TouchControls, useIsTouchDevice } from '@/components/TouchControls';
 import EducationalItemModal from '@/components/EducationalItemModal';
 import ObservationHint from '@/components/ObservationHint';
 import ChoicePrompt from '@/components/ChoicePrompt';
@@ -121,6 +123,7 @@ export default function UnifiedGamePage() {
   const qaNoSaveRef = useRef(new URLSearchParams(window.location.search).has('qa-no-save'));
   // Run 11: the game box is an integer multiple of 640×480 (see hooks/useIntegerZoom)
   const gameFit = useIntegerZoom();
+  const isTouch = useIsTouchDevice();
   const qaClearedRef = useRef(false);
   if (qaNoSaveRef.current && !qaClearedRef.current) {
     qaClearedRef.current = true;
@@ -1737,14 +1740,14 @@ export default function UnifiedGamePage() {
   if (pageMode === 'demo-complete') {
     return (
       <div className="min-h-screen bg-[#1a1a2e] flex flex-col items-center justify-center gap-4">
-        <div className="relative border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden" style={{ width: gameFit.width, height: gameFit.height }}>
+        <GameStage style={{ width: gameFit.width, height: gameFit.height, overflow: 'hidden' }}>
           <CertificateOverlay
             onReturn={() => {
               endDemo();
               window.location.reload();
             }}
           />
-        </div>
+        </GameStage>
       </div>
     );
   }
@@ -1803,8 +1806,8 @@ export default function UnifiedGamePage() {
   const npc = currentRoom?.npcs.find((n: any) => n.id === currentNPCId);
 
   return (
-    <div className="min-h-screen bg-[#1a1a2e] flex flex-col items-center justify-center gap-4">
-      <div className="relative border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+    <div className="min-h-screen bg-[#1a1a2e] flex flex-col items-center justify-center gap-4 [@media(pointer:coarse)_and_(orientation:portrait)]:pb-[230px]">
+      <GameStage>
         <PhaserGame ref={gameRef} />
 
         {/* CRT scanline overlay */}
@@ -2122,21 +2125,26 @@ export default function UnifiedGamePage() {
             literal first navigation attempt failed silently. */}
         {showIntroModal && !isDemoActive() && (
           <TutorialModal
-            title="Welcome to HIPAA General"
+            title="Welcome to Valley General"
             description={
-              "You're a new employee at HIPAA General Hospital. Explore rooms, talk to staff, and learn how patient privacy really works.\n\nWASD or Arrow Keys \u2014 Move\nHold SHIFT \u2014 Run\nSPACE \u2014 Talk to people and interact\nSPACE at a door \u2014 Go to the next area"
+              isTouch
+                ? "You're a new employee at Valley General Hospital. Explore rooms, talk to staff, and learn how patient privacy really works.\n\nD-pad \u2014 Move\nA \u2014 Talk to people, interact, go through doors\nB \u2014 Back\n\n(It plays best on a computer with a keyboard.)"
+                : "You're a new employee at Valley General Hospital. Explore rooms, talk to staff, and learn how patient privacy really works.\n\nWASD or Arrow Keys \u2014 Move\nHold SHIFT \u2014 Run\nSPACE \u2014 Talk to people and interact\nSPACE at a door \u2014 Go to the next area"
             }
             onAcknowledge={handleDismissIntroModal}
             type="info"
             ctaText="Start exploring →"
           />
         )}
-      </div>
+      </GameStage>
+
+      {/* Phones/tablets: on-screen D-pad + A/B (renders nothing on desktop) */}
+      <TouchControls />
 
       {/* Control hints + mute */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 [@media(max-height:559px)]:hidden">
         <p
-          className="text-[8px] text-gray-500"
+          className="text-[8px] text-gray-500 [@media(pointer:coarse)]:hidden"
           style={{ fontFamily: '"Press Start 2P"' }}
         >
           WASD / Arrows to move &bull; <span className="text-gray-300">SHIFT to run</span> &bull; SPACE to interact &bull; SPACE at a door to travel
