@@ -18,6 +18,11 @@ export const PhaserGame = forwardRef<Phaser.Game | null, PhaserGameProps>(
     const width = widthProp ?? fit.width;
     const height = heightProp ?? fit.height;
     const crisp = widthProp === undefined ? fit.crisp : true;
+    // Below 1× the whole stage is CSS-scaled by GameStage. Phaser's FIT scaler measures its
+    // parent with getBoundingClientRect (already scaled) and then gets scaled again, so the
+    // parent counter-scales by 1/s: net transform 1, canvas lands at exactly the visual size,
+    // and pointer input maps correctly.
+    const s = widthProp === undefined ? fit.stageScale : 1;
     const containerRef = useRef<HTMLDivElement>(null);
     const gameRef = useRef<Phaser.Game | null>(null);
     // State toggle to force useImperativeHandle to re-evaluate after game creation
@@ -89,19 +94,23 @@ export const PhaserGame = forwardRef<Phaser.Game | null, PhaserGameProps>(
       game.scale.refresh();
       const canvas = containerRef.current?.querySelector('canvas');
       if (canvas) canvas.style.imageRendering = crisp ? 'pixelated' : 'auto';
-    }, [width, height, crisp, gameReady]);
+    }, [width, height, crisp, s, gameReady]);
 
     return (
-      <div
-        ref={containerRef}
-        style={{
-          width,
-          height,
-          imageRendering: crisp ? 'pixelated' : 'auto',
-          // @ts-expect-error -- crisp-edges is a valid CSS value for cross-browser pixel art rendering
-          WebkitImageRendering: 'crisp-edges',
-        }}
-      />
+      <div style={{ width, height }}>
+        <div
+          ref={containerRef}
+          style={{
+            width: width * s,
+            height: height * s,
+            transform: s === 1 ? undefined : `scale(${1 / s})`,
+            transformOrigin: 'top left',
+            imageRendering: crisp ? 'pixelated' : 'auto',
+            // @ts-expect-error -- crisp-edges is a valid CSS value for cross-browser pixel art rendering
+            WebkitImageRendering: 'crisp-edges',
+          }}
+        />
+      </div>
     );
   }
 );

@@ -8,6 +8,7 @@
 import { useState, useEffect } from 'react';
 import type Phaser from 'phaser';
 import { PhaserGame } from '../../phaser/PhaserGame';
+import { GameStage } from '../GameStage';
 import { EncounterGameUI } from './EncounterGameUI';
 
 // Phase 19 — standalone TD round result. Distinct from EncounterResult (which carries
@@ -47,7 +48,7 @@ export function StandaloneTDView({
 }: StandaloneTDViewProps): JSX.Element {
   return (
     <div className="min-h-screen bg-[#1a1a2e] flex flex-col items-center justify-center gap-4">
-      <div className="relative border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+      <GameStage>
         <PhaserGame ref={gameRef} />
 
         {/* CRT scanline overlay (matches the rest of the app) */}
@@ -118,7 +119,7 @@ export function StandaloneTDView({
 
         {/* DESIGN-009 inline keyframes (index.css is DO-NOT-TOUCH) */}
         <style>{`@keyframes td-hint-fade{0%{opacity:0;transform:translate(-50%,-8px)}100%{opacity:1;transform:translate(-50%,0)}}@keyframes td-banner-pop{0%{opacity:0;transform:scale(0.7)}18%{opacity:1;transform:scale(1.08)}32%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:scale(1)}}@keyframes td-result-in{0%{opacity:0;transform:scale(0.85)}70%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}@keyframes td-result-glow-win{0%,100%{box-shadow:12px 12px 0 0 #000,0 0 24px rgba(46,204,113,0.45)}50%{box-shadow:12px 12px 0 0 #000,0 0 40px rgba(46,204,113,0.85)}}@keyframes td-result-glow-lose{0%,100%{box-shadow:12px 12px 0 0 #000,0 0 24px rgba(239,68,68,0.4)}50%{box-shadow:12px 12px 0 0 #000,0 0 36px rgba(239,68,68,0.75)}}@keyframes td-start-pulse{0%,100%{transform:translateX(-50%) scale(1);box-shadow:4px 4px 0 0 #000,0 0 0 rgba(46,204,113,0)}50%{transform:translateX(-50%) scale(1.04);box-shadow:4px 4px 0 0 #000,0 0 16px rgba(46,204,113,0.7)}}`}</style>
-      </div>
+      </GameStage>
       <p
         className="text-[8px] text-gray-500"
         style={{ fontFamily: '"Press Start 2P"' }}

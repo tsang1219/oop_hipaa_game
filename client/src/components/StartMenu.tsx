@@ -347,7 +347,7 @@ export function StartMenu({ hasSave, onDemo, onTowerDefense, onNewGame, onResume
   const paper = variant === 'c';
 
   return (
-    <div className={`flex flex-col items-center justify-center min-h-screen relative overflow-hidden font-['Press_Start_2P'] ${paper ? 'bg-[#8d6820]' : 'bg-[#1a1a2e]'}`}>
+    <div className={`flex flex-col items-center justify-center min-h-screen relative overflow-hidden font-['Press_Start_2P'] [@media(max-height:559px)]:[zoom:0.7] [@media(max-height:559px)]:min-h-[143vh] ${paper ? 'bg-[#8d6820]' : 'bg-[#1a1a2e]'}`}>
       {/* ── Backdrop (Run 14 UI-05 candidates) ── */}
       {variant === 'a' && <NightShiftBackdrop />}
       {variant === 'b' && <CastLineupBackdrop />}
@@ -410,9 +410,9 @@ export function StartMenu({ hasSave, onDemo, onTowerDefense, onNewGame, onResume
         />
       )}
 
-      {/* Pixel computer logo */}
+      {/* Pixel computer logo (dropped on short screens, e.g. phones in landscape) */}
       <div
-        className="z-20 mb-3"
+        className="z-20 mb-3 [@media(max-height:559px)]:hidden"
         style={{
           opacity: showLogo ? 1 : 0,
           transform: showLogo ? 'translateY(0) scale(1)' : 'translateY(24px) scale(0.85)',
@@ -458,7 +458,7 @@ export function StartMenu({ hasSave, onDemo, onTowerDefense, onNewGame, onResume
 
       {/* Menu — grouped into sections */}
       <div
-        className="z-20 mt-8 flex flex-col gap-5 w-[440px] max-w-[90vw]"
+        className="z-20 mt-8 flex flex-col gap-5 w-[440px] max-w-[90vw] [@media(max-height:559px)]:mt-3 [@media(max-height:559px)]:gap-2 [@media(max-height:559px)]:mb-12"
         style={{
           opacity: showMenu ? 1 : 0,
           transform: showMenu ? 'translateY(0)' : 'translateY(20px)',
@@ -586,7 +586,7 @@ export function StartMenu({ hasSave, onDemo, onTowerDefense, onNewGame, onResume
           transition: 'opacity 600ms ease-out',
         }}
       >
-        <p className={`text-[7px] tracking-wide ${paper ? 'text-[#4a3012]' : 'text-gray-500'}`} style={variant === 'a' ? { textShadow: '1px 1px 0 rgba(0,0,0,0.8)' } : undefined}>
+        <p className={`text-[7px] tracking-wide [@media(pointer:coarse)]:hidden ${paper ? 'text-[#4a3012]' : 'text-gray-500'}`} style={variant === 'a' ? { textShadow: '1px 1px 0 rgba(0,0,0,0.8)' } : undefined}>
           ↑↓ TO SELECT &bull; ENTER TO CONFIRM
         </p>
         <p className={`text-[7px] tracking-[0.3em] ${paper ? 'text-[#4a3012]' : 'text-gray-400'}`} style={variant === 'a' ? { textShadow: '1px 1px 0 rgba(0,0,0,0.8)' } : undefined}>
